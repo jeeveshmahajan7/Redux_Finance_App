@@ -6,11 +6,11 @@ const IncomeExpenseForm = () => {
   const dispatch = useDispatch();
   const [description, setDescription] = useState("");
   const [amount, setAmount] = useState("");
-  const [entryType, setEntryType] = useState("");
+  const [entryType, setEntryType] = useState("income");
 
   const handleAddEntry = (e) => {
     e.preventDefault();
-    if (entryType === "Income") {
+    if (entryType === "income") {
       dispatch(
         addEntry({ description, amount: parseFloat(amount), entryType }),
       );
@@ -23,7 +23,7 @@ const IncomeExpenseForm = () => {
     // clearing form
     setDescription("");
     setAmount("");
-    setEntryType("Income");
+    setEntryType("income");
   };
 
   return (
